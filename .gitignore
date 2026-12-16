@@ -1,0 +1,29 @@
+# Environnements et outils lourds (installés localement par les scripts)
+runtime_cuda/
+tools/
+.venv*/
+venv/
+
+# Données utilisateur
+datasets/
+models/
+exports/
+data/
+logs/
+config/app_config.json
+
+# Compilation
+build/
+dist/
+*.egg-info/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Système
+.DS_Store
+Thumbs.db
