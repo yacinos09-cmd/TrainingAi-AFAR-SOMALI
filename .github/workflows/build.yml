@@ -1,11 +1,15 @@
 name: Compilation Windows & macOS
 
 # Compile l'interface LocalVoiceStudio sur les serveurs GitHub et publie les
-# archives dans l'onglet « Actions » (artefacts). Lancement manuel ou sur tag v*.
+# archives dans l'onglet « Actions » (artefacts). Lancement manuel, à chaque
+# envoi sur main (hors documentation) ou sur tag v*.
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     tags: ["v*"]
+    paths-ignore:
+      - "**.md"
 
 jobs:
   build:
