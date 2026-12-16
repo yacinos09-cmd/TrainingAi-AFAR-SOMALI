@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..pack_export import export_pack
 from ..paths import CONFIG_DIR, DB_PATH, EXPORTS_DIR, MODELS_DIR, engine_importable
 from ..runtime import EngineProcess
 from .common import LANGUAGES, AppContext, LogView, confirm, error_box, info_box
@@ -241,9 +242,14 @@ class StudioTab(QWidget):
         refresh.clicked.connect(self.reload_models)
         browse = QPushButton("Autre dossier…")
         browse.clicked.connect(self._browse_model)
+        export_pack = QPushButton("Exporter un pack pour l'agent…")
+        export_pack.setToolTip("Crée un fichier .lvspack (voix + règles de langue + dictionnaire) "
+                               "à importer dans l'application Agent vocal.")
+        export_pack.clicked.connect(self.export_agent_pack)
         model_line.addWidget(self.model_combo, 1)
         model_line.addWidget(refresh)
         model_line.addWidget(browse)
+        model_line.addWidget(export_pack)
         editor_layout.addLayout(model_line)
 
         splitter = QSplitter(Qt.Orientation.Vertical)
@@ -367,6 +373,26 @@ class StudioTab(QWidget):
             self.model_combo.setCurrentIndex(self.model_combo.count() - 1)
         elif folder:
             error_box(self, "Modèle", "Ce dossier ne contient pas de config.json.")
+
+    def export_agent_pack(self) -> None:
+        model = self.current_model()
+        if model is None:
+            error_box(self, "Pack agent", "Sélectionnez d'abord un modèle entraîné.")
+            return
+        name = f"{model.get('language') or 'voix'}_{model.get('speaker') or 'locuteur'}_{time.strftime('%Y%m%d')}"
+        path, _ = QFileDialog.getSaveFileName(self, "Exporter un pack pour l'agent", str(EXPORTS_DIR / f"{name}.lvspack"),
+                                              "Pack LocalVoiceStudio (*.lvspack)")
+        if not path:
+            return
+        try:
+            target = export_pack(model["path"], path, self.ctx.db, name)
+        except (OSError, ValueError) as exc:
+            error_box(self, "Pack agent", str(exc))
+            return
+        size = target.stat().st_size / 1024 ** 2
+        self.log.append_line(f"Pack exporté : {target} ({size:.0f} Mo)")
+        info_box(self, "Pack agent", f"Pack créé :\n{target}\n\nImportez-le dans l'application Agent "
+                                     "(tableau de bord → Voix → Importer un pack).")
 
     def current_model(self) -> dict[str, Any] | None:
         return self.model_combo.currentData()
