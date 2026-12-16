@@ -1,0 +1,67 @@
+name: Compilation Windows & macOS
+
+# Compile l'interface LocalVoiceStudio sur les serveurs GitHub et publie les
+# archives dans l'onglet « Actions » (artefacts). Lancement manuel ou sur tag v*.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: LocalVoiceStudio-Windows
+          - os: macos-latest
+            artifact: LocalVoiceStudio-macOS-AppleSilicon
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Dépendances de l'interface
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-ui.txt "pyinstaller>=6.6"
+
+      - name: Vérification de la syntaxe
+        run: python -m compileall -q src engine
+
+      - name: Compilation PyInstaller
+        run: pyinstaller --noconfirm --clean LocalVoiceStudio.spec
+
+      - name: Assemblage (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $dist = "dist/LocalVoiceStudio"
+          Copy-Item engine "$dist/engine" -Recurse -Force
+          Copy-Item config "$dist/config" -Recurse -Force
+          New-Item -ItemType Directory -Force "$dist/scripts" | Out-Null
+          Copy-Item scripts/setup_cuda_env.bat "$dist/scripts/"
+          Copy-Item requirements-engine.txt, README.md $dist
+          foreach ($d in "datasets","models","exports","data","logs") { New-Item -ItemType Directory -Force "$dist/$d" | Out-Null }
+          Get-ChildItem $dist -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
+
+      - name: Assemblage (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          OUT=dist/LocalVoiceStudio-macOS
+          mkdir -p "$OUT/scripts"
+          cp -R dist/LocalVoiceStudio.app "$OUT/"
+          rsync -a --exclude "__pycache__" engine config "$OUT/"
+          cp scripts/setup_env_mac.sh "$OUT/scripts/"
+          cp requirements-engine.txt README.md "$OUT/"
+          mkdir -p "$OUT"/{datasets,models,exports,data,logs}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ runner.os == 'Windows' && 'dist/LocalVoiceStudio' || 'dist/LocalVoiceStudio-macOS' }}
+          retention-days: 30

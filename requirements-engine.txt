@@ -1,0 +1,13 @@
+# Environnement IA externe (runtime_cuda/). PyTorch est installé séparément par
+# scripts/setup_cuda_env.bat (build CUDA) ou scripts/setup_env_mac.sh (MPS) AVANT ce fichier.
+# Versions testées : torch 2.8.0, torchaudio 2.8.0, coqui-tts 0.28.0, Python 3.11.
+# Remarque : torch ≥ 2.9 exige torchcodec + les DLL FFmpeg partagées : on reste en 2.8.
+coqui-tts==0.28.0
+six>=1.16
+silero-vad>=5.1
+soundfile>=0.12
+numpy>=1.26
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+tensorboard>=2.15

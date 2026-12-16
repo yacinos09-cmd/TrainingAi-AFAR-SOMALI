@@ -1,0 +1,36 @@
+{
+  "code": "somali",
+  "iso": "so",
+  "label": "Somali (Af-Soomaali)",
+  "_avertissement": "Règles et nombres par défaut : à faire relire par un locuteur natif. Tout est modifiable ici sans recompiler.",
+  "lowercase": true,
+  "allowed_characters": "abcdefghijklmnopqrstuvwxyz'",
+  "punctuations": "!,.:;? -",
+  "apostrophes": ["’", "‘", "ʼ", "`", "´", "ʻ"],
+  "replacements": {
+    "%": " boqolkiiba ",
+    "&": " iyo ",
+    "+": " iyo ",
+    "€": " yuuro ",
+    "$": " doolar "
+  },
+  "abbreviations": {
+    "dr.": "dakhtar",
+    "u.m.": "qaramada midoobay"
+  },
+  "numbers": {
+    "zero": "eber",
+    "units": ["", "kow", "laba", "saddex", "afar", "shan", "lix", "toddoba", "siddeed", "sagaal"],
+    "tens": ["", "toban", "labaatan", "soddon", "afartan", "konton", "lixdan", "toddobaatan", "siddeetan", "sagaashan"],
+    "hundred": "boqol",
+    "thousand": "kun",
+    "million": "malyuun",
+    "billion": "bilyan",
+    "connector": " iyo ",
+    "unit_before_ten": true,
+    "multiplier_before_hundred": true,
+    "decimal_word": "dhibic"
+  },
+  "sentence_end_punctuation": ".!?",
+  "chars_per_second": 13.0
+}

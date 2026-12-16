@@ -1,0 +1,11 @@
+{
+  "_note": "Préréglages VITS selon la mémoire vidéo détectée. Accumulation de gradient forcée à 1 (VITS = 2 optimiseurs).",
+  "presets": [
+    {"name": "CPU / Apple MPS", "min_vram_gb": 0, "batch_size": 4, "eval_batch_size": 2, "grad_accum": 1, "lr": 0.0002, "epochs": 200, "precision": "fp32", "num_workers": 0},
+    {"name": "8 Go", "min_vram_gb": 7, "batch_size": 8, "eval_batch_size": 4, "grad_accum": 1, "lr": 0.0002, "epochs": 400, "precision": "fp16", "num_workers": 2},
+    {"name": "12 Go", "min_vram_gb": 11, "batch_size": 16, "eval_batch_size": 8, "grad_accum": 1, "lr": 0.0002, "epochs": 500, "precision": "fp16", "num_workers": 4},
+    {"name": "16 Go", "min_vram_gb": 15, "batch_size": 24, "eval_batch_size": 8, "grad_accum": 1, "lr": 0.0002, "epochs": 600, "precision": "fp16", "num_workers": 4},
+    {"name": "24 Go et +", "min_vram_gb": 22, "batch_size": 32, "eval_batch_size": 16, "grad_accum": 1, "lr": 0.0002, "epochs": 800, "precision": "bf16", "num_workers": 6}
+  ],
+  "fine_tune_lr_factor": 0.5
+}

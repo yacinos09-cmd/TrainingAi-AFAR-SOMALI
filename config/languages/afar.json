@@ -1,0 +1,35 @@
+{
+  "code": "afar",
+  "iso": "aa",
+  "label": "Afar (Qafar af)",
+  "_avertissement": "Liste des nombres et règles fournies à titre indicatif : à faire valider par un locuteur natif. Tout est modifiable ici sans recompiler.",
+  "lowercase": true,
+  "allowed_characters": "abcdefghijklmnopqrstuvwxyz'",
+  "punctuations": "!,.:;? -",
+  "apostrophes": ["’", "‘", "ʼ", "`", "´", "ʻ"],
+  "replacements": {
+    "%": " boolil ",
+    "&": " kee ",
+    "+": " kee ",
+    "€": " yuuro ",
+    "$": " doolar "
+  },
+  "abbreviations": {
+    "dr.": "doktor"
+  },
+  "numbers": {
+    "zero": "zeero",
+    "units": ["", "inki", "nammay", "sidoc", "fereyi", "konoy", "leehi", "malhini", "bacaara", "sagaala"],
+    "tens": ["", "taban", "labaatanna", "soddom", "moroota", "kontom", "lactam", "malhintam", "bacaartam", "sagaltam"],
+    "hundred": "bool",
+    "thousand": "alfi",
+    "million": "milyoon",
+    "billion": "bilyoon",
+    "connector": " kee ",
+    "unit_before_ten": false,
+    "multiplier_before_hundred": false,
+    "decimal_word": "tuqbe"
+  },
+  "sentence_end_punctuation": ".!?",
+  "chars_per_second": 13.0
+}
