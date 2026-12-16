@@ -113,6 +113,7 @@ python src/main.py
    - *Export* : produit `datasets/<langue>_<locuteur>_<date>/metadata.csv` + `wavs/`.
 3. **Entraînement IA** — choisissez le dataset, « depuis zéro » ou « affiner un checkpoint », un préréglage VRAM, puis **Démarrer**. Courbes de perte en direct, échantillon audio à chaque checkpoint, **Pause** (sauvegarde puis arrêt), **Reprendre depuis checkpoint**, **Arrêter**. En cas de `CUDA Out of Memory`, l'application propose de diviser le batch par deux et de relancer.
 4. **Studio voix off** — choisissez la voix, collez le script (ligne vide = paragraphe, `[pause:800]` = pause de 800 ms), découpez, pré-écoutez, régénérez une phrase, puis exportez WAV + MP3 + SRT. Le **dictionnaire phonétique** corrige la lecture des mots difficiles (`UNICEF → yuunisef`, `WhatsApp → watsab`…).
+5. **Exporter un pack pour l'agent** — le bouton du Studio voix off crée un fichier `.lvspack` (voix + règles de langue + dictionnaire) à importer dans l'application [Agent vocal](https://github.com/yacinos09-cmd/Agent-AFAR-SOMALI), qui répond aux clients en afar et en somali.
 
 ### Quantité de données conseillée
 
